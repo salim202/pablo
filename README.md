@@ -47,7 +47,7 @@ No account needed. Create a room, send the code to a friend, start. The free ser
 ## How it is built
 
 ```mermaid
-flowchart LR
+flowchart TB
     A[React client] <-- Socket.IO --> B[Node server<br/>rooms and cut arbiter]
     B --> C[Rules engine<br/>pure TypeScript]
     D[Android app<br/>Capacitor] <-- Socket.IO --> B
