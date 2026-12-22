@@ -1,0 +1,16 @@
+# One-click hosting for the game server on Render (free plan).
+# Render > New > Blueprint > pick this repository. The address it gives you is what goes into the app.
+services:
+  - type: web
+    name: pablo
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    numInstances: 1 # rooms live in memory: never run more than one
+    envVars:
+      # Where tester feedback goes: a Discord webhook URL. Set it in the Render dashboard (Environment tab), not here.
+      - key: FEEDBACK_WEBHOOK
+        sync: false
+      # Second route that does not depend on Discord: an ntfy.sh topic name (pick a long random one, it works like a password).
+      - key: NTFY_TOPIC
+        sync: false

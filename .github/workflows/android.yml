@@ -1,0 +1,50 @@
+# Builds the Pablo Android app (an installable .apk) in GitHub's cloud.
+# The "Run workflow" button produces a downloadable artifact called Pablo-apk, signed with a debug key.
+# Optional: set the default server address baked into the app, either with the box in "Run workflow"
+# or once for all builds under Settings > Secrets and variables > Actions > Variables > PABLO_SERVER.
+name: Android app
+
+on:
+  workflow_dispatch:
+    inputs:
+      server:
+        description: 'Default server address for the app (optional), e.g. https://pablo.onrender.com'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - run: npm ci
+      - name: Build the web pages and copy them into the Android project
+        env:
+          PABLO_SERVER: ${{ inputs.server || vars.PABLO_SERVER }}
+        run: |
+          node build.mjs
+          npx cap sync android
+      - name: Build the APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+      - name: Name the file
+        run: cp android/app/build/outputs/apk/release/app-release.apk Pablo.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Pablo-apk
+          path: Pablo.apk

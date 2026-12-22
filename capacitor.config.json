@@ -1,0 +1,16 @@
+{
+  "appId": "app.pablo.game",
+  "appName": "Pablo Beta",
+  "webDir": "www",
+  "backgroundColor": "#08191c",
+  "android": {
+    "allowMixedContent": true,
+    "backgroundColor": "#08191c",
+    "adjustMarginsForEdgeToEdge": "auto"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 0
+    }
+  }
+}
